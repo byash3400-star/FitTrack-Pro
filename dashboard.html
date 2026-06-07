@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FitTrack-Pro Dashboard</title>
+
+    <link rel="manifest" href="manifest.json">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #0b0b0b;
+            color: white;
+        }
+
+        .top {
+            background: #151515;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .top h1 {
+            margin: 0;
+        }
+
+        .top p {
+            color: #aaa;
+            margin: 5px;
+        }
+
+        .ai {
+            margin-top: 10px;
+            color: #00ff99;
+            font-weight: bold;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            background: #1e1e1e;
+            padding: 15px;
+            border-radius: 10px;
+            width: 30%;
+            min-width: 100px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .box h2 {
+            color: #00ff99;
+            margin: 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            max-width: 500px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: #1c1c1c;
+            padding: 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            background: #2a2a2a;
+            transform: scale(1.05);
+        }
+
+        .logout {
+            display: block;
+            width: 120px;
+            margin: 20px auto;
+            padding: 10px;
+            text-align: center;
+            background: red;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .chat-btn {
+            display: block;
+            width: 200px;
+            margin: 10px auto;
+            padding: 10px;
+            text-align: center;
+            background: #00c853;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="top">
+    <h1>🏋️ FitTrack-Pro</h1>
+    <p>Track • Train • Transform 💪</p>
+
+    <div class="ai">
+        🤖 AI Trainer: <span id="aiMsg"></span>
+    </div>
+</div>
+
+<div class="stats">
+
+    <div class="box">
+        <h2 id="calories">0</h2>
+        <p>Calories</p>
+    </div>
+
+    <div class="box">
+        <h2 id="workouts">0</h2>
+        <p>Workouts</p>
+    </div>
+
+    <div class="box">
+        <h2 id="bmi">--</h2>
+        <p>Last BMI</p>
+    </div>
+
+</div>
+
+<!-- 🤖 AI CHAT BUTTON -->
+<a class="chat-btn" href="chat.html">🤖 Open AI Chat Trainer</a>
+
+<div class="grid">
+
+    <a class="card" href="bmi.html">⚖ BMI Calculator</a>
+    <a class="card" href="calorie.html">🔥 Calorie Tracker</a>
+    <a class="card" href="workout.html">🏋️ Workout Tracker</a>
+    <a class="card" href="profile.html">👤 Profile</a>
+
+</div>
+
+<a class="logout" href="/logout">Logout</a>
+
+<script>
+
+let caloriesData = JSON.parse(localStorage.getItem("calories")) || [];
+let workouts = JSON.parse(localStorage.getItem("workouts")) || {};
+let bmi = localStorage.getItem("bmi");
+
+let totalCalories = caloriesData.reduce((sum, item) => sum + item.cal, 0);
+document.getElementById("calories").innerText = totalCalories;
+
+let workoutCount = Object.keys(workouts).length;
+document.getElementById("workouts").innerText = workoutCount;
+
+document.getElementById("bmi").innerText = bmi || "--";
+
+// 🤖 SIMPLE AI TRAINER
+let aiMsg = "";
+
+if (!bmi || bmi === "--") {
+    aiMsg = "Start your fitness journey 💪";
+}
+else if (bmi < 18.5) {
+    aiMsg = "Focus on strength training + diet 🥗";
+}
+else if (bmi < 24.9) {
+    aiMsg = "Perfect balance 🔥 Keep it up!";
+}
+else {
+    aiMsg = "Focus on fat loss + cardio 🏃";
+}
+
+document.getElementById("aiMsg").innerText = aiMsg;
+
+</script>
+
+</body>
+</html>

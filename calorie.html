@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calorie Tracker - FitTrack Pro</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #0b0b0b;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .box {
+            background: #1e1e1e;
+            width: 340px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .add {
+            background: #00c853;
+            color: white;
+        }
+
+        .reset {
+            background: #ff1744;
+            color: white;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        li {
+            background: #2a2a2a;
+            margin: 6px 0;
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        .total {
+            margin-top: 15px;
+            font-size: 18px;
+            color: yellow;
+        }
+
+        a {
+            display: block;
+            margin-top: 20px;
+            color: cyan;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🔥 Calorie Tracker</h1>
+
+<div class="box">
+
+    <input type="text" id="food" placeholder="Food Name">
+    <input type="number" id="calories" placeholder="Calories">
+
+    <button class="add" onclick="addFood()">Add Food</button>
+    <button class="reset" onclick="resetAll()">Reset</button>
+
+    <ul id="list"></ul>
+
+    <div class="total" id="total">Total Calories: 0</div>
+
+</div>
+
+<a href="dashboard.html">⬅ Back to Dashboard</a>
+
+<script>
+
+let caloriesData = JSON.parse(localStorage.getItem("calories")) || [];
+
+function addFood() {
+    let food = document.getElementById("food").value;
+    let cal = document.getElementById("calories").value;
+
+    if (food === "" || cal === "") return;
+
+    cal = Number(cal);
+
+    caloriesData.push({
+        food: food,
+        cal: cal
+    });
+
+    // 💾 SAVE DATA
+    localStorage.setItem("calories", JSON.stringify(caloriesData));
+
+    document.getElementById("food").value = "";
+    document.getElementById("calories").value = "";
+
+    render();
+}
+
+function render() {
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    let total = 0;
+
+    caloriesData.forEach(item => {
+        let li = document.createElement("li");
+        li.innerText = item.food + " - " + item.cal + " kcal";
+        list.appendChild(li);
+
+        total += item.cal;
+    });
+
+    document.getElementById("total").innerText =
+        "Total Calories: " + total;
+}
+
+function resetAll() {
+    localStorage.removeItem("calories");
+    caloriesData = [];
+    render();
+}
+
+// Load saved data on page open
+render();
+
+</script>
+
+</body>
+</html>

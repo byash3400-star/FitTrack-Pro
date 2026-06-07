@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Workout Tracker - FitTrack Pro</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #0b0b0b;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .box {
+            background: #1e1e1e;
+            width: 340px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #2a2a2a;
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        button {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .done {
+            background: green;
+            color: white;
+        }
+
+        .reset {
+            margin-top: 15px;
+            background: red;
+            color: white;
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        a {
+            display: block;
+            margin-top: 20px;
+            color: cyan;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🏋️ Workout Tracker</h1>
+
+<div class="box">
+
+    <ul id="workoutList"></ul>
+
+    <button class="reset" onclick="resetAll()">Reset Progress</button>
+
+</div>
+
+<a href="dashboard.html">⬅ Back to Dashboard</a>
+
+<script>
+
+let workouts = [
+    "Push Ups - 20 reps",
+    "Squats - 25 reps",
+    "Plank - 60 sec",
+    "Jumping Jacks - 30 reps",
+    "Lunges - 20 reps"
+];
+
+// 💾 load saved progress
+let saved = JSON.parse(localStorage.getItem("workouts")) || {};
+
+function loadWorkouts() {
+    let list = document.getElementById("workoutList");
+    list.innerHTML = "";
+
+    workouts.forEach((item, index) => {
+        let li = document.createElement("li");
+
+        let isDone = saved[index];
+
+        li.innerHTML = `
+            <span id="text-${index}" class="${isDone ? 'completed' : ''}">
+                ${item}
+            </span>
+            <button class="done" onclick="markDone(${index})">
+                ${isDone ? "Done ✔" : "Mark Done"}
+            </button>
+        `;
+
+        list.appendChild(li);
+    });
+}
+
+function markDone(index) {
+    saved[index] = true;
+
+    // 💾 SAVE TO LOCAL STORAGE
+    localStorage.setItem("workouts", JSON.stringify(saved));
+
+    loadWorkouts();
+}
+
+function resetAll() {
+    localStorage.removeItem("workouts");
+    saved = {};
+    loadWorkouts();
+}
+
+loadWorkouts();
+
+</script>
+
+</body>
+</html>

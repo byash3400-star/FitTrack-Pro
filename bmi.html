@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMI Calculator - FitTrack Pro</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #0b0b0b;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .box {
+            background: #1e1e1e;
+            width: 320px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: #00c853;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #00a844;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-size: 18px;
+            color: yellow;
+        }
+
+        a {
+            display: block;
+            margin-top: 20px;
+            color: cyan;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>⚖ BMI Calculator</h1>
+
+<div class="box">
+
+    <input type="number" id="weight" placeholder="Enter Weight (kg)">
+    <input type="number" id="height" placeholder="Enter Height (cm)">
+
+    <button onclick="calculateBMI()">Calculate BMI</button>
+
+    <div class="result" id="result"></div>
+
+</div>
+
+<a href="dashboard.html">⬅ Back to Dashboard</a>
+
+<script>
+
+function calculateBMI() {
+    let w = document.getElementById("weight").value;
+    let h = document.getElementById("height").value / 100;
+
+    if (w === "" || h === "") {
+        document.getElementById("result").innerText = "Please enter values!";
+        return;
+    }
+
+    let bmi = w / (h * h);
+
+    let status = "";
+
+    if (bmi < 18.5) status = "Underweight";
+    else if (bmi < 24.9) status = "Normal";
+    else if (bmi < 29.9) status = "Overweight";
+    else status = "Obese";
+
+    document.getElementById("result").innerHTML =
+        "Your BMI: " + bmi.toFixed(2) + "<br>Status: " + status;
+
+    // 💾 SAVE BMI TO LOCAL STORAGE
+    localStorage.setItem("bmi", bmi.toFixed(2));
+}
+
+</script>
+
+</body>
+</html>
